@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FileApi/FileApi.csproj" />
+    <Project Path="src/FileProcessing.Shared/FileProcessing.Shared.csproj" />
+    <Project Path="src/ProcessingWorker/ProcessingWorker.csproj" />
+  </Folder>
+</Solution>

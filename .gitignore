@@ -1,0 +1,19 @@
+
+# .NET build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Uploaded files
+src/FileApi/storage/
+
+# Environment secrets
+.env
+.env.*
+
+# Logs
+*.log
