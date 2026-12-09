@@ -2,7 +2,7 @@
 
 Dự án bài tập môn **Phát triển ứng dụng phân tán**. Xây dựng hệ thống xử lý tệp bất đồng bộ bằng C# (.NET 10).
 
-## Hệ thống kiến trúc (Mục tiêu)
+## Kiến trúc hệ thống (Mục tiêu)
 
 Máy khách → FileApi → RabbitMQ → ProcessingWorker → Cơ sở dữ liệu / Lưu trữ tệp → Máy khách
 
