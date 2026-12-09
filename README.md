@@ -2,11 +2,11 @@
 
 Dự án bài tập môn **Phát triển ứng dụng phân tán**. Xây dựng hệ thống xử lý tệp bất đồng bộ sử dụng C# (.NET 10).
 
-## 🏗️ Kiến trúc hệ thống (Mục tiêu)
+##  Kiến trúc hệ thống (Mục tiêu)
 
 Client → FileApi → RabbitMQ → ProcessingWorker → Database / File Storage → Client
 
-## 🛠️ Công nghệ sử dụng
+## Công nghệ sử dụng
 
 - Ngôn ngữ: C# (.NET 10).
 - API: ASP.NET Core Minimal API.
@@ -17,9 +17,9 @@ Client → FileApi → RabbitMQ → ProcessingWorker → Database / File Storage
 - Quản lý mã nguồn: Git & GitHub.
 - Hạ tầng: Docker & Docker Compose.
 
-## 📈 Tiến độ thực hiện (Cập nhật ngày: 08/12/2026)
+## Tiến độ thực hiện (Cập nhật ngày: 08/12/2026)
 
-### ✅ Đã hoàn thành
+###  Đã hoàn thành
 
 - Cài đặt và cấu hình môi trường .NET 10.
 - Khởi tạo Solution và các project: FileApi, ProcessingWorker, FileProcessing.Shared.
@@ -30,7 +30,7 @@ Client → FileApi → RabbitMQ → ProcessingWorker → Database / File Storage
 - Kiểm thử upload file thành công bằng Postman.
 - Tạo GitHub Repository và push mã nguồn.
 
-### ⏳ Đang thực hiện / Chưa làm
+###  Đang thực hiện / Chưa làm
 
 - Xây dựng API tạo và quản lý Job.
 - Tích hợp RabbitMQ để xử lý bất đồng bộ.
