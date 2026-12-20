@@ -17,28 +17,38 @@ Máy khách → FileApi → RabbitMQ → ProcessingWorker → Cơ sở dữ li�
 - Quản lý mã nguồn: Git & GitHub.
 - Hạ tầng: Docker & Docker Compose.
 
-## Tiến độ thực hiện (Cập nhật ngày: 09/12/2026)
+## Tiến độ thực hiện (Cập nhật ngày: 21/12/2026)
 
 ### Đã hoàn thành
 
 - Cài đặt và cấu hình môi trường .NET 10.
 - Khởi tạo Solution và các dự án: FileApi, ProcessingWorker, FileProcessing.Shared.
-- Xây dựng API kiểm tra trạng thái `/health`.
+- Xây dựng API kiểm tra trạng thái `GET /health`.
 - Xây dựng API tải lên tập tin `POST /files`.
 - Lưu file upload vào thư mục Storage.
-- Tạo mô hình FileJob.cs.
+- Tạo mô hình `FileJob.cs`.
 - Tích hợp RabbitMQ để xử lý bất đồng bộ.
 - Xây dựng ProcessingWorker nhận và xử lý tệp.
 - Tích hợp SQLite và Entity Framework Core để lưu thông tin Job.
 - Cập nhật trạng thái Job trong quá trình xử lý.
-- Kiểm thử thành công quy trình tải tệp và xử lý tệp.
+- Kiểm thử quy trình tải tệp và xử lý tệp.
+- Hoàn thành Week 5 với các API truy vấn Job và lấy kết quả xử lý tệp.
+
+### Hoàn thành Week 5
+
+- Xây dựng `GET /jobs`: lấy danh sách công việc, sắp xếp theo thời gian tạo mới nhất.
+- Xây dựng `GET /jobs/{id}`: xem trạng thái và thông tin chi tiết của Job.
+- Xây dựng `GET /files/{id}/result`: lấy kết quả xử lý tệp.
+- Xử lý các trường hợp phản hồi HTTP `400`, `404`, `202`, `200`.
+- Hỗ trợ kiểm tra và trả về trạng thái `Pending`, `Processing`, `Completed`, `Failed`.
+- Kiểm thử kết quả xử lý thành công và trường hợp xử lý thất bại.
+- Build toàn bộ Solution thành công, không có cảnh báo và lỗi trong lần build kiểm tra bằng thư mục đầu ra riêng.
+- Commit Week 5 đã được đẩy lên GitHub.
 
 ### Đang thực hiện / Chưa thực hiện
 
-- Hoàn thiện API truy vấn và quản lý Job.
-- Xây dựng API lấy kết quả xử lý tệp.
 - Docker hóa các dịch vụ bằng Dockerfile.
-- Xây dựng Docker Compose.
+- Xây dựng Docker Compose để chạy toàn bộ hệ thống.
 - Kiểm thử và hoàn thiện toàn bộ hệ thống.
 - Hoàn thiện tài liệu, báo cáo và chuẩn bị demo.
 
