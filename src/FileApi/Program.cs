@@ -1,3 +1,4 @@
+using System.Globalization;
 using FileApi.Messaging;
 using FileProcessing.Shared;
 using Microsoft.Data.Sqlite;
@@ -209,6 +210,167 @@ app.MapPost("/jobs", async (
     );
 });
 
+// API lay danh sach Job
+app.MapGet("/jobs", async (
+    FileProcessingDbContext db,
+    CancellationToken cancellationToken) =>
+{
+    var jobs = await db.Jobs
+        .AsNoTracking()
+        .OrderByDescending(job => job.CreatedAt)
+        .ToListAsync(cancellationToken);
+
+    return Results.Ok(jobs);
+});
+
+// API lay chi tiet mot Job theo ID
+app.MapGet("/jobs/{id}", async (
+    string id,
+    FileProcessingDbContext db,
+    CancellationToken cancellationToken) =>
+{
+    if (!Guid.TryParse(id, out var jobId))
+    {
+        return Results.BadRequest(new
+        {
+            message = "jobId khong hop le"
+        });
+    }
+
+    var job = await db.Jobs
+        .AsNoTracking()
+        .FirstOrDefaultAsync(job => job.Id == jobId, cancellationToken);
+
+    if (job is null)
+    {
+        return Results.NotFound(new
+        {
+            message = "Khong tim thay job",
+            jobId
+        });
+    }
+
+    // Job dang Pending/Processing: tra 202 kem Location de client theo doi tiep
+    if (IsJobInProgress(job.Status))
+    {
+        return Results.Accepted($"/jobs/{job.Id}", job);
+    }
+
+    return Results.Ok(job);
+});
+
+// API lay ket qua xu ly file theo FileId (chon Job moi nhat neu co nhieu Job)
+app.MapGet("/files/{id}/result", async (
+    string id,
+    FileProcessingDbContext db,
+    CancellationToken cancellationToken) =>
+{
+    if (!Guid.TryParse(id, out var fileId))
+    {
+        return Results.BadRequest(new
+        {
+            message = "fileId khong hop le"
+        });
+    }
+
+    var normalizedFileId = fileId.ToString();
+
+    var job = await db.Jobs
+        .AsNoTracking()
+        .Where(job => job.FileId.ToLower() == normalizedFileId)
+        .OrderByDescending(job => job.CreatedAt)
+        .FirstOrDefaultAsync(cancellationToken);
+
+    if (job is null)
+    {
+        return Results.NotFound(new
+        {
+            message = "Khong tim thay ket qua xu ly cho file",
+            fileId = normalizedFileId
+        });
+    }
+
+    // Job dang Pending/Processing: ket qua chua san sang
+    if (IsJobInProgress(job.Status))
+    {
+        return Results.Accepted($"/files/{normalizedFileId}/result", new
+        {
+            fileId = job.FileId,
+            jobId = job.Id,
+            status = job.Status,
+            message = string.Equals(job.Status, "Pending", StringComparison.OrdinalIgnoreCase)
+                ? "File dang cho xu ly"
+                : "File dang duoc xu ly"
+        });
+    }
+
+    // Job da that bai
+    if (string.Equals(job.Status, "Failed", StringComparison.OrdinalIgnoreCase))
+    {
+        return Results.Ok(new
+        {
+            fileId = job.FileId,
+            jobId = job.Id,
+            status = job.Status,
+            errorMessage = job.ErrorMessage,
+            createdAt = job.CreatedAt,
+            completedAt = job.CompletedAt
+        });
+    }
+
+    // Job da hoan thanh: tach them sha256 va sizeBytes tu chuoi Result
+    var (sha256, sizeBytes) = ParseProcessingResult(job.Result);
+
+    return Results.Ok(new
+    {
+        fileId = job.FileId,
+        jobId = job.Id,
+        status = job.Status,
+        result = job.Result,
+        sha256,
+        sizeBytes,
+        createdAt = job.CreatedAt,
+        completedAt = job.CompletedAt
+    });
+});
+
 app.Run();
+
+static bool IsJobInProgress(string? status) =>
+    string.Equals(status, "Pending", StringComparison.OrdinalIgnoreCase)
+    || string.Equals(status, "Processing", StringComparison.OrdinalIgnoreCase);
+
+static (string? Sha256, long? SizeBytes) ParseProcessingResult(string? result)
+{
+    if (string.IsNullOrWhiteSpace(result))
+    {
+        return (null, null);
+    }
+
+    const string hashPrefix = "SHA-256=";
+    const string sizePrefix = "SizeBytes=";
+
+    string? sha256 = null;
+    long? sizeBytes = null;
+
+    foreach (var part in result.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+    {
+        if (part.StartsWith(hashPrefix, StringComparison.Ordinal))
+        {
+            sha256 = part[hashPrefix.Length..];
+        }
+        else if (part.StartsWith(sizePrefix, StringComparison.Ordinal)
+            && long.TryParse(
+                part[sizePrefix.Length..],
+                NumberStyles.None,
+                CultureInfo.InvariantCulture,
+                out var parsedSize))
+        {
+            sizeBytes = parsedSize;
+        }
+    }
+
+    return (sha256, sizeBytes);
+}
 
 record CreateJobRequest(string FileId);
