@@ -17,7 +17,7 @@ Máy khách → FileApi → RabbitMQ → ProcessingWorker → Cơ sở dữ li�
 - Quản lý mã nguồn: Git & GitHub.
 - Hạ tầng: Docker & Docker Compose.
 
-## Tiến độ thực hiện (Cập nhật ngày: 21/12/2026)
+## Tiến độ thực hiện (Cập nhật ngày: 29/12/2026)
 
 ### Đã hoàn thành
 
@@ -33,6 +33,7 @@ Máy khách → FileApi → RabbitMQ → ProcessingWorker → Cơ sở dữ li�
 - Cập nhật trạng thái Job trong quá trình xử lý.
 - Kiểm thử quy trình tải tệp và xử lý tệp.
 - Hoàn thành Week 5 với các API truy vấn Job và lấy kết quả xử lý tệp.
+- Hoàn thành Week 6: Docker hóa hệ thống và chạy thành công bằng Docker Compose.
 
 ### Hoàn thành Week 5
 
@@ -45,10 +46,20 @@ Máy khách → FileApi → RabbitMQ → ProcessingWorker → Cơ sở dữ li�
 - Build toàn bộ Solution thành công, không có cảnh báo và lỗi trong lần build kiểm tra bằng thư mục đầu ra riêng.
 - Commit Week 5 đã được đẩy lên GitHub.
 
+### Hoàn thành Week 6
+
+- Tạo `.dockerignore` để loại trừ mã nguồn Git, thư mục build, dữ liệu cục bộ và tệp bí mật khỏi build context.
+- Tạo Dockerfile cho FileApi và ProcessingWorker (build multi-stage, chạy bằng user không phải root).
+- Tạo `docker-compose.yml` gồm ba service: RabbitMQ, FileApi và Worker, có healthcheck cho RabbitMQ và volume dùng chung.
+- Build thành công hai Docker image: `fileprocessingsystem-fileapi` và `fileprocessingsystem-worker`.
+- Khởi chạy thành công ba service `rabbitmq`, `fileapi`, `worker`; RabbitMQ đạt trạng thái healthy.
+- Kiểm tra `GET /health` thành công (HTTP `200 OK`, trạng thái `Healthy`).
+- Kiểm tra upload file thành công (`POST /files`, HTTP `201 Created`).
+- Kiểm tra tạo Job, RabbitMQ nhận message, Worker xử lý và Job chuyển sang trạng thái `Completed`.
+- Kiểm tra API lấy kết quả xử lý thành công (`GET /files/{id}/result`, trả về SHA-256 và kích thước tệp).
+
 ### Đang thực hiện / Chưa thực hiện
 
-- Docker hóa các dịch vụ bằng Dockerfile.
-- Xây dựng Docker Compose để chạy toàn bộ hệ thống.
 - Kiểm thử và hoàn thiện toàn bộ hệ thống.
 - Hoàn thiện tài liệu, báo cáo và chuẩn bị demo.
 

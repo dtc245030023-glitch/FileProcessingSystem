@@ -1,0 +1,36 @@
+# Git
+.git/
+.git
+
+# Visual Studio / IDE
+.vs/
+**/.vs/
+**/*.user
+**/*.suo
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Local data: SQLite database, uploaded files, processing results
+src/FileApi/storage/
+storage/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.sqlite
+**/*.sqlite3
+
+# Environment secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Logs and temporary files
+**/*.log
+**/*.tmp
+**/*.temp
+**/*.bak
+**/*.swp
+**/~*

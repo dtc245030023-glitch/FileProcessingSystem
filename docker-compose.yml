@@ -1,0 +1,65 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: fpuser
+      RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  fileapi:
+    build:
+      context: .
+      dockerfile: src/FileApi/Dockerfile
+    environment:
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: "5672"
+      RabbitMq__UserName: fpuser
+      RabbitMq__Password: "${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}"
+      RabbitMq__QueueName: file-processing-queue
+      Database__Path: /app/storage/fileprocessing.db
+      DOTNET_ENVIRONMENT: Production
+    ports:
+      - "8080:8080"
+    volumes:
+      - file-storage:/app/storage
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: src/ProcessingWorker/Dockerfile
+    environment:
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: "5672"
+      RabbitMq__UserName: fpuser
+      RabbitMq__Password: "${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}"
+      RabbitMq__QueueName: file-processing-queue
+      RabbitMq__FailedQueueName: file-processing-queue.failed
+      RabbitMq__MaxRetries: "3"
+      RabbitMq__PrefetchCount: "1"
+      Database__Path: /app/storage/fileprocessing.db
+      Storage__RootPath: /app/storage
+      Storage__ResultsPath: /app/storage/results
+      DOTNET_ENVIRONMENT: Production
+    volumes:
+      - file-storage:/app/storage
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  file-storage:
+  rabbitmq-data:
