@@ -17,7 +17,7 @@ Máy khách → FileApi → RabbitMQ → ProcessingWorker → Cơ sở dữ li�
 - Quản lý mã nguồn: Git & GitHub.
 - Hạ tầng: Docker & Docker Compose.
 
-## Tiến độ thực hiện (Cập nhật ngày: 29/12/2026)
+## Tiến độ thực hiện (Cập nhật ngày: 24/12/2026)
 
 ### Đã hoàn thành
 
