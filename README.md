@@ -17,7 +17,7 @@ Máy khách → FileApi → RabbitMQ → ProcessingWorker → Cơ sở dữ li�
 - Quản lý mã nguồn: Git & GitHub.
 - Hạ tầng: Docker & Docker Compose.
 
-## Tiến độ thực hiện (Cập nhật ngày: 21/12/2026)
+## Tiến độ thực hiện (Cập nhật ngày: 29/12/2026)
 
 ### Đã hoàn thành
 
@@ -32,23 +32,13 @@ Máy khách → FileApi → RabbitMQ → ProcessingWorker → Cơ sở dữ li�
 - Tích hợp SQLite và Entity Framework Core để lưu thông tin Job.
 - Cập nhật trạng thái Job trong quá trình xử lý.
 - Kiểm thử quy trình tải tệp và xử lý tệp.
-- Hoàn thành Week 5 với các API truy vấn Job và lấy kết quả xử lý tệp.
-
-### Hoàn thành Week 5
-
-- Xây dựng `GET /jobs`: lấy danh sách công việc, sắp xếp theo thời gian tạo mới nhất.
-- Xây dựng `GET /jobs/{id}`: xem trạng thái và thông tin chi tiết của Job.
-- Xây dựng `GET /files/{id}/result`: lấy kết quả xử lý tệp.
-- Xử lý các trường hợp phản hồi HTTP `400`, `404`, `202`, `200`.
-- Hỗ trợ kiểm tra và trả về trạng thái `Pending`, `Processing`, `Completed`, `Failed`.
-- Kiểm thử kết quả xử lý thành công và trường hợp xử lý thất bại.
-- Build toàn bộ Solution thành công, không có cảnh báo và lỗi trong lần build kiểm tra bằng thư mục đầu ra riêng.
-- Commit Week 5 đã được đẩy lên GitHub.
+- Xây dựng các API truy vấn Job và lấy kết quả xử lý tệp.
+- Docker hóa các dịch vụ bằng Dockerfile.
+- Xây dựng Docker Compose để chạy toàn bộ hệ thống.
+- Kiểm thử hệ thống chạy bằng Docker Compose thành công.
 
 ### Đang thực hiện / Chưa thực hiện
 
-- Docker hóa các dịch vụ bằng Dockerfile.
-- Xây dựng Docker Compose để chạy toàn bộ hệ thống.
 - Kiểm thử và hoàn thiện toàn bộ hệ thống.
 - Hoàn thiện tài liệu, báo cáo và chuẩn bị demo.
 
